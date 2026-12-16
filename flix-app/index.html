@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1020" id="themeColor" />
+<meta name="application-name" content="دليل FLIX" />
+<meta name="apple-mobile-web-app-title" content="دليل FLIX" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%232f6bed'/%3E%3Cstop offset='1' stop-color='%236d5ef0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230a1020'/%3E%3Crect x='28' y='28' width='456' height='456' rx='94' fill='url(%23g)' opacity='.96'/%3E%3Cpath d='M132 150h248v58H201v54h145v56H201v94h-69z' fill='white'/%3E%3Cpath d='M373 150h-58l-55 78-55-78h-62l86 121v141h62V271z' fill='%23dbeafe'/%3E%3Ccircle cx='393' cy='393' r='25' fill='%2334d399'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a1020'/%3E%3Crect x='28' y='28' width='456' height='456' rx='94' fill='%232f6bed'/%3E%3Ctext x='256' y='310' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='128' font-weight='800'%3EFLIX%3C/text%3E%3C/svg%3E" />
+<title>دليل FLIX</title>
+<script>
+(function(){try{var t=localStorage.getItem("flix_distributors_theme")||"auto";var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";}catch(e){}})();
+</script>
+<style>
+:root{color-scheme:light;--bg:#f3f5fa;--card:#fff;--in:#f8fafc;--bd:#e2e8f0;--ibd:#cbd5e1;--tx:#0f172a;--mu:#475569;--ac:#2563eb;--pb:#2563eb;--ok:#047857;--dg:#dc2626;--vi:#6d5ef0;--sh:0 2px 8px rgba(15,23,42,.08);
+--m-c:#1d4ed8;--m-b:#dbeafe;--t-c:#92400e;--t-b:#fef3c7;--c-c:#047857;--c-b:#d1fae5}
+html[data-theme=dark]{color-scheme:dark;--bg:#0a1020;--card:#121a2c;--in:#0d1526;--bd:rgba(148,163,184,.16);--ibd:rgba(148,163,184,.32);--tx:#e8edf7;--mu:#9fb0c8;--ac:#7aa7ff;--pb:#2f6bed;--sh:0 2px 10px rgba(0,0,0,.35);
+--m-c:#7aa7ff;--m-b:rgba(59,130,246,.16);--t-c:#fbbf24;--t-b:rgba(245,158,11,.16);--c-c:#34d399;--c-b:rgba(16,185,129,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Cairo',system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);min-height:100dvh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+@media(min-width:700px){body{max-width:680px;margin:18px auto;min-height:calc(100dvh - 36px);border:1px solid var(--bd);border-radius:24px;box-shadow:var(--sh)}}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd);padding:calc(6px + env(safe-area-inset-top)) 12px 8px;box-shadow:var(--sh)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px}
+.badge{background:var(--pb);color:#fff;font-size:13px;padding:2px 9px;border-radius:20px;font-weight:700}
+.sync{font-size:12px;color:var(--mu);font-weight:700}
+.hact{display:flex;gap:5px;align-items:center}
+.ibtn{background:var(--in);border:1px solid var(--ibd);color:var(--tx);width:38px;height:38px;border-radius:10px;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.controls{display:flex;flex-direction:column;gap:6px}
+select,input{width:100%;background:var(--in);color:var(--tx);border:1.5px solid var(--ibd);border-radius:10px;padding:8px 12px;font-size:16px;font-weight:600;outline:none}
+select:focus,input:focus{border-color:var(--ac)}
+.pills{display:flex;gap:5px;padding:4px;border:1.5px solid var(--ibd);border-radius:10px;background:var(--in)}
+.pill{flex:1;padding:6px 4px;border-radius:8px;border:0;background:transparent;color:var(--tx);font-size:13px;font-weight:700;cursor:pointer}
+.pill.on{background:var(--pb);color:#fff}
+.wrap{padding:14px 14px 8px;max-width:650px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-inline-start:4px solid var(--rc);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.r-m{--rc:var(--m-c);--rb:var(--m-b)}.r-t{--rc:var(--t-c);--rb:var(--t-b)}.r-c{--rc:var(--c-c);--rb:var(--c-b)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.pname{font-size:18px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.cname{margin-top:2px;color:var(--ac);font-size:14px;font-weight:800}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:8px;white-space:nowrap;color:var(--rc);background:var(--rb)}
+.loc{color:var(--mu);font-size:14px;font-weight:600;margin-bottom:6px}
+.ph{font-size:17px;font-weight:800;letter-spacing:.5px;direction:ltr;text-align:right;margin-bottom:6px}
+.note{background:var(--in);border-inline-start:3px solid var(--ac);padding:6px 10px;border-radius:8px;font-size:13px;color:var(--mu);margin-bottom:10px}
+.actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.b{border:0;border-radius:9px;padding:9px 4px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:#fff;min-height:42px;white-space:nowrap}
+.b-call{background:var(--pb)}.b-wa{background:#25d366;color:#04210f}
+.b-s{background:var(--vi)}.b-g{background:var(--in);color:var(--tx);border:1px solid var(--ibd)}
+.fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:16px;right:16px;max-width:618px;margin:0 auto;background:var(--pb);color:#fff;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.3);cursor:pointer;z-index:15}
+.back{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.back.open{display:flex}#pwModal{z-index:60;align-items:center}
+.modal{background:var(--card);width:100%;max-width:650px;border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);max-height:92dvh;overflow-y:auto}
+#pwModal .modal{border-radius:18px;max-width:340px;margin:16px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.mt{font-size:19px;font-weight:800}
+.fg{margin-bottom:11px}.fl{display:block;font-size:14px;font-weight:700;margin-bottom:4px;color:var(--mu)}
+.row{display:flex;gap:8px;margin-top:14px}
+.save{flex:2;background:var(--ok);color:#fff;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:800;cursor:pointer}
+.del{flex:1;background:var(--dg);color:#fff;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
+.box{background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.empty{text-align:center;padding:40px 16px;color:var(--mu);font-size:16px;font-weight:600}
+.more{width:100%;padding:11px;border-radius:12px;border:1px solid var(--ibd);background:var(--in);color:var(--tx);font-weight:700;cursor:pointer}
+.fb{background:rgba(122,167,255,.14);border-inline-start:4px solid var(--ac);border-radius:10px;padding:9px 11px;margin:0 0 10px;font-size:13px;font-weight:700}
+.err{color:var(--dg);font-size:13px;font-weight:700;min-height:18px;margin-top:6px}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 20px;border-radius:30px;font-weight:700;font-size:14px;z-index:100;display:none;max-width:90%;text-align:center}
+.toast.err{background:var(--dg)}
+</style>
+<link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<header>
+  <div class="top">
+    <div class="title"><span>📍 دليل الموزعين والتجار</span><span id="badge" class="badge">0</span></div>
+    <div class="hact"><span id="sync" class="sync"></span>
+      <button class="ibtn" aria-label="الإعدادات والنسخ الاحتياطي" onclick="openModal('cloudModal')">⚙️</button>
+      <button class="ibtn" aria-label="تغيير المظهر" id="themeBtn" onclick="cycleTheme()">🌗</button>
+    </div>
+  </div>
+  <div class="controls">
+    <select id="govSelect" aria-label="المحافظة" onchange="shown=60;render()"></select>
+    <input type="search" id="q" placeholder="🔍 ابحث بالاسم، المنطقة، أو رقم التليفون..." aria-label="بحث" />
+    <div class="pills" id="pills"></div>
+  </div>
+</header>
+<div class="wrap" id="list"></div>
+<button class="fab" onclick="openForm()">+ إضافة موزع / تاجر جديد</button>
+
+<div class="back" id="formModal" onclick="if(event.target===this)uiClose()">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="mh"><span class="mt" id="formTitle"></span><button class="ibtn" aria-label="إغلاق" onclick="uiClose()">✕</button></div>
+  <input type="hidden" id="editId" />
+  <div class="fg"><label class="fl" for="fName">اسم الشركة / المحل أو الاسم الأساسي *</label><input id="fName" placeholder="مثال: شركة النور أو محمد أحمد" /></div>
+  <div class="fg"><label class="fl" for="fContact">اسم العميل / المسؤول (اختياري)</label><input id="fContact" /></div>
+  <div class="fg"><label class="fl" for="fRole">التصنيف *</label><select id="fRole"></select></div>
+  <div class="fg"><label class="fl" for="fPhone">رقم التليفون *</label><input type="tel" id="fPhone" placeholder="010xxxxxxxx" dir="ltr" style="text-align:right" /></div>
+  <div class="fg"><label class="fl" for="fGov">المحافظة *</label><select id="fGov"></select></div>
+  <div class="fg"><label class="fl" for="fArea">المنطقة / المدينة (اختياري)</label><input id="fArea" /></div>
+  <div class="fg"><label class="fl" for="fNote">ملاحظة سريعة (اختياري)</label><input id="fNote" /></div>
+  <div class="row"><button class="save" onclick="saveItem()">💾 حفظ البيانات</button><button class="del" id="btnDel" style="display:none" onclick="delItem()">🗑️ حذف</button></div>
+ </div>
+</div>
+
+<div class="back" id="cloudModal" onclick="if(event.target===this)uiClose()">
+ <div class="modal" role="dialog" aria-modal="true">
+  <div class="mh"><span class="mt">⚙️ الإعدادات والنسخ الاحتياطي</span><button class="ibtn" aria-label="إغلاق" onclick="uiClose()">✕</button></div>
+  <div class="box"><div style="font-weight:800;margin-bottom:8px">📲 مشاركة وحفظ البيانات</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b b-wa" style="flex:1" onclick="shareBackup()">إرسال نسخة واتساب</button><button class="b b-call" style="flex:1" onclick="exportJSON()">تحميل ملف JSON</button></div>
+   <label class="b b-g" style="width:100%;margin-top:8px;cursor:pointer">📥 استيراد ملف بيانات (JSON)<input type="file" accept=".json" style="display:none" onchange="importJSON(event)" /></label></div>
+  <div class="box" style="display:none"><div style="font-weight:800;margin-bottom:4px">🔑 تغيير الرقم السري</div>
+   <div style="font-size:13px;color:var(--mu);margin-bottom:8px">اكتب الإيميل المسجّل وهيوصلك رابط لتغيير الرقم السري:</div>
+   <input type="email" id="resetEmail" placeholder="email@example.com" dir="ltr" />
+   <div class="row" style="margin-top:8px"><button class="save" onclick="resetPass()">إرسال رابط التغيير</button></div></div>
+ </div>
+</div>
+
+<div class="back" id="pwModal">
+ <div class="modal" role="dialog" aria-modal="true">
+  <div class="mh"><span class="mt" id="pwTitle">تأكيد</span><button class="ibtn" aria-label="إلغاء" onclick="closePw(false)">✕</button></div>
+  <label class="fl" for="pwInput">اكتب الرقم السري للتأكيد</label>
+  <input type="password" id="pwInput" inputmode="numeric" autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:6px" />
+  <div class="err" id="pwErr"></div>
+  <div class="row"><button class="save" id="pwBtn" onclick="pwOk()">تأكيد</button></div>
+ </div>
+</div>
+
+<script>
+const GOVS=["القاهرة","الجيزة","القليوبية","الإسكندرية","الدقهلية","الشرقية","المنوفية","الغربية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح","شمال سيناء","جنوب سيناء"];
+const ROLES=["موزع","تاجر","عميل"], RCLS={"موزع":"m","تاجر":"t","عميل":"c"};
+const LS="flix_distributors_v1", TH="flix_distributors_theme";
+const FB="https://flix-sales-network-default-rtdb.firebaseio.com";
+/* Web API Key العام من Firebase Project settings > General > Web app */
+const API_KEY="AIzaSyAaMv-7f8Z8RwS3cyFfAXK1pyTmTVDmT0k";
+const ADMIN_EMAIL="ehabflix@gmail.com";
+const SOFT_PASS="606060"; /* يُستخدم فقط لو API_KEY فاضي (حماية مؤقتة) */
+let items=[],roleF="الكل",shown=60,legacy=false,dirty=false,pw=null,tmr=null,st=null;
+const session={tok:"",until:0};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+/* ---------- تنظيف وتطبيع ---------- */
+function digits(s){return String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")}
+function normPhone(p){let d=digits(p);if(d.startsWith("20")&&d.length===12)d="0"+d.slice(2);return d}
+function norm(s){return String(s||"").toLowerCase().replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
+function clean(x){
+  if(!x||typeof x!=="object")return null;
+  const o={id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)).replace(/[.#$\[\]\/]/g,"_"),
+    name:String(x.name||"").trim(),contactName:String(x.contactName||"").trim(),role:ROLES.includes(x.role)?x.role:"عميل",
+    phone:String(x.phone||"").trim(),gov:String(x.gov||"").trim(),area:String(x.area||"").trim(),note:String(x.note||"").trim(),updatedAt:+x.updatedAt||0};
+  return (o.name||o.contactName||o.phone)?o:null;
+}
+
+/* ---------- السحابة (كل سجل لوحده) ---------- */
+async function anonymousAuth(){
+  if(!API_KEY)throw new Error("Firebase API key is missing");
+  const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true})});
+  const d=await r.json();
+  if(!r.ok||!d.idToken)throw new Error(d.error?.message||"Anonymous authentication failed");
+  session.tok=d.idToken;session.until=Date.now()+Number(d.expiresIn||3600)*1000;
+  setSync("☁️ متصل");
+}
+function authQuery(){return session.tok?"?auth="+encodeURIComponent(session.tok):""}
+async function readDb(path){
+  const r=await fetch(FB+path+".json"+authQuery());
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+async function db(method,path,body){
+  const r=await fetch(FB+path+".json"+authQuery(),{method,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);return r.json();
+}
+function setSync(t){$("sync").textContent=t}
+async function pull(){
+  setSync("⏳");
+  try{
+    const [a,b]=await Promise.all([readDb("/directory"),readDb("/distributors").catch(()=>null)]);
+    const arr=d=>d&&typeof d==="object"?Object.values(d):[];
+    const map=new Map();
+    [...arr(b),...arr(a)].map(clean).filter(Boolean).forEach(x=>{const o=map.get(x.id);if(!o||x.updatedAt>=o.updatedAt)map.set(x.id,x)});
+    legacy=arr(b).map(clean).filter(Boolean).length>0;
+    if(map.size){items=[...map.values()];localStorage.setItem(LS,JSON.stringify(items))}
+    setSync("☁️ متزامن");
+  }catch(e){setSync("⚠️ أوفلاين")}
+  fillGov();render();
+}
+function startStream(){
+  if(!session.tok)return;
+  if(st)st.close();
+  st=new EventSource(FB+"/directory.json?auth="+encodeURIComponent(session.tok));
+  st.addEventListener("open",()=>setSync("☁️ متزامن لحظيًا"));
+  st.addEventListener("put",e=>applyStream(JSON.parse(e.data)));
+  st.addEventListener("patch",e=>applyStream(JSON.parse(e.data)));
+  st.onerror=()=>{setSync("⚠️ انقطع الاتصال");if(st){st.close();st=null}setTimeout(()=>{if(navigator.onLine)startStream()},5000)};
+}
+function applyStream(msg){
+  if(!msg||typeof msg.path!=="string")return;
+  const path=msg.path.split("/").filter(Boolean);
+  if(path.length===0){
+    const next=msg.data&&typeof msg.data==="object"?Object.values(msg.data).map(clean).filter(Boolean):[];
+    items=next;localStorage.setItem(LS,JSON.stringify(items));
+  }else{
+    const id=path[0],idx=items.findIndex(x=>x.id===id);
+    if(path.length===1){
+      if(msg.data===null){if(idx>-1)items.splice(idx,1)}
+      else {const rec=clean(msg.data);if(rec){if(idx>-1)items[idx]=rec;else items.push(rec)}}
+    }else if(idx>-1&&msg.data&&typeof msg.data==="object"){
+      const rec=clean({...items[idx],...msg.data,id});if(rec)items[idx]=rec;
+    }
+    localStorage.setItem(LS,JSON.stringify(items));
+  }
+  fillGov();render();
+}
+async function migrate(){
+  if(!legacy||!session.tok)return;
+  const o={};items.forEach(i=>o[i.id]=i);
+  await db("PATCH","/directory",o);await db("DELETE","/distributors");legacy=false;
+}
+
+/* ---------- الرقم السري ---------- */
+async function auth(p){
+  if(!API_KEY)return p===SOFT_PASS;
+  const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:ADMIN_EMAIL,password:p,returnSecureToken:true})});
+  const d=await r.json();if(!r.ok||!d.idToken)return false;
+  session.tok=d.idToken;return true;
+}
+function ask(title){return Promise.resolve(true)}
+async function pwOk(){
+  const p=$("pwInput").value.trim();if(!p)return;
+  $("pwBtn").disabled=true;let ok=false;
+  try{ok=await auth(p)}catch(e){$("pwErr").textContent="تعذر الاتصال بالإنترنت";$("pwBtn").disabled=false;return}
+  $("pwBtn").disabled=false;
+  if(ok){session.until=Date.now()+600000;closePw(true)}else{$("pwErr").textContent="الرقم السري غير صحيح";$("pwInput").select()}
+}
+function closePw(v){$("pwModal").classList.remove("open");if(pw){const f=pw;pw=null;f(v)}}
+$("pwInput")&&$("pwInput").addEventListener("keydown",e=>{if(e.key==="Enter")pwOk()});
+async function resetPass(){
+  const e=$("resetEmail").value.trim().toLowerCase();
+  if(e!==ADMIN_EMAIL)return toast("الإيميل غير مطابق","err");
+  if(!API_KEY)return toast("التغيير يحتاج ربط Firebase Auth أولاً","err");
+  try{
+    const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key="+API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestType:"PASSWORD_RESET",email:e})});
+    if(!r.ok)throw 0;toast("تم إرسال رابط تغيير الرقم السري للإيميل ✓");
+  }catch(x){toast("تعذر الإرسال، حاول مرة أخرى","err")}
+}
+
+/* ---------- الثيم ---------- */
+function applyTheme(){
+  const t=localStorage.getItem(TH)||"auto";
+  const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  $("themeColor").content=dark?"#0a1020":"#f3f5fa";
+  $("themeBtn").textContent={auto:"🌗",light:"☀️",dark:"🌙"}[t]||"🌗";
+}
+function cycleTheme(){const t=localStorage.getItem(TH)||"auto";const n={auto:"light",light:"dark",dark:"auto"}[t]||"auto";localStorage.setItem(TH,n);applyTheme();toast({auto:"المظهر: تلقائي",light:"المظهر: فاتح",dark:"المظهر: داكن"}[n])}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+
+/* ---------- العرض ---------- */
+function fillGov(){
+  const sel=$("govSelect"),prev=sel.value,c={};
+  items.forEach(i=>c[i.gov]=(c[i.gov]||0)+1);
+  sel.innerHTML=`<option value="">اختر محافظة للبدء...</option><option value="الكل">🇪🇬 كل المحافظات (${items.length})</option>`+GOVS.map(g=>`<option value="${g}">${g} (${c[g]||0})</option>`).join("");
+  sel.value=prev;
+  $("fGov").innerHTML=GOVS.map(g=>`<option>${g}</option>`).join("");
+  $("fRole").innerHTML=ROLES.map(r=>`<option>${r}</option>`).join("");
+}
+function buildPills(){
+  $("pills").innerHTML=["الكل",...ROLES].map(r=>`<button class="pill${r===roleF?" on":""}" aria-pressed="${r===roleF}" data-role="${r}">${r}</button>`).join("");
+}
+function render(){
+  const gov=$("govSelect").value,q=norm($("q").value.trim()),qd=digits($("q").value),box=$("list");
+  if(!gov&&!q){$("badge").textContent=items.length;box.innerHTML=`<div class="empty">اختار محافظة أو اكتب في البحث لعرض البيانات 👆</div>`;return}
+  const match=(i,useGov)=>(!useGov||!gov||gov==="الكل"||i.gov===gov)&&(roleF==="الكل"||i.role===roleF)&&(!q||
+    norm([i.name,i.contactName,i.area,i.gov,i.note].join(" ")).includes(q)||(qd.length>=3&&normPhone(i.phone).includes(qd)));
+  let list=items.filter(i=>match(i,true)),fb=false;
+  if(!list.length&&q&&gov&&gov!=="الكل"){list=items.filter(i=>match(i,false));fb=list.length>0}
+  list.sort((a,b)=>(a.name||a.contactName).localeCompare(b.name||b.contactName,"ar"));
+  $("badge").textContent=list.length;
+  if(!list.length){box.innerHTML=`<div class="empty">لا توجد نتائج مطابقة.<br>اضغط <b>(+ إضافة)</b> لإضافة بيانات جديدة.</div>`;return}
+  const part=list.slice(0,shown);
+  box.innerHTML=(fb?`<div class="fb">لم نجد نتيجة داخل <b>${esc(gov)}</b>، فتم البحث في كل المحافظات.</div>`:"")+part.map(i=>{
+    const nm=i.name||i.contactName||"بدون اسم",sec=i.name&&i.contactName?i.contactName:"";
+    const d=digits(i.phone),wa=d.startsWith("0")?"2"+d:d;
+    return `<div class="card r-${RCLS[i.role]}"><div class="ch"><div><div class="pname">${esc(nm)}</div>${sec?`<div class="cname">👤 ${esc(sec)}</div>`:""}</div><span class="tag">${esc(i.role)}</span></div>
+<div class="loc">📍 ${esc(i.gov)}${i.area?" - "+esc(i.area):""}</div><div class="ph">${esc(i.phone)}</div>${i.note?`<div class="note">${esc(i.note)}</div>`:""}
+	<div class="actions"><a class="b b-call" href="tel:${d}">📞 اتصال</a><a class="b b-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">💬 واتساب</a><button class="b b-s" data-act="share" data-id="${esc(i.id)}">📤 مشاركة</button><button class="b b-g" data-act="copy" data-id="${esc(i.id)}">نسخ</button><button class="b b-g" data-act="edit" data-id="${esc(i.id)}">✏️ تعديل</button></div></div>`}).join("")
+    +(list.length>shown?`<button class="more" data-act="more">عرض المزيد (${list.length-shown})</button>`:"");
+}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,it=items.find(x=>x.id===b.dataset.id);
+  if(a==="more"){shown+=60;render()}else if(!it)return;
+  else if(a==="edit")openForm(it.id);else if(a==="copy")copyTxt(it.phone);else if(a==="share")shareItem(it);
+});
+$("pills").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;roleF=b.dataset.role;shown=60;buildPills();render()});
+let dt;$("q").addEventListener("input",()=>{clearTimeout(dt);dt=setTimeout(()=>{shown=60;render()},150)});
+
+/* ---------- النوافذ وزر الرجوع ---------- */
+function openModal(id){history.pushState({m:1},"");$(id).classList.add("open")}
+function hideAll(){["formModal","cloudModal"].forEach(i=>$(i).classList.remove("open"));dirty=false}
+function uiClose(){
+  if($("formModal").classList.contains("open")&&dirty&&!window.confirm("لديك بيانات غير محفوظة. هل تريد الخروج؟"))return;
+  if(history.state&&history.state.m)history.back();else hideAll();
+}
+window.addEventListener("popstate",hideAll);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("pwModal").classList.contains("open")?closePw(false):uiClose()}});
+function openForm(id){
+  dirty=false;const it=id&&items.find(x=>x.id===id);
+  $("formTitle").textContent=it?"تعديل البيانات":"إضافة موزع / تاجر جديد";
+  $("editId").value=it?it.id:"";$("fName").value=it?it.name:"";$("fContact").value=it?it.contactName:"";
+  $("fRole").value=it?it.role:(roleF!=="الكل"?roleF:"موزع");$("fPhone").value=it?it.phone:"";
+  const g=$("govSelect").value;$("fGov").value=it?it.gov:(GOVS.includes(g)?g:"القاهرة");
+  $("fArea").value=it?it.area:"";$("fNote").value=it?it.note:"";
+  $("btnDel").style.display=it?"block":"none";openModal("formModal");
+}
+$("formModal").addEventListener("input",()=>{dirty=true});
+
+/* ---------- حفظ وحذف ---------- */
+async function saveItem(){
+  const id=$("editId").value,name=$("fName").value.trim(),contactName=$("fContact").value.trim(),phone=$("fPhone").value.trim();
+  if((!name&&!contactName)||!phone)return toast("اكتب الاسم ورقم التليفون","err");
+  if(digits(phone).length<7)return toast("رقم التليفون غير صحيح","err");
+  const np=normPhone(phone),dup=items.find(i=>i.id!==id&&normPhone(i.phone)===np);
+  if(dup)return toast("الرقم مسجل باسم: "+(dup.name||dup.contactName),"err");
+  if(!await ask(id?"تأكيد التعديل":"تأكيد الإضافة"))return;
+  const rec=clean({id:id||undefined,name:name||contactName,contactName:name?contactName:"",role:$("fRole").value,phone,gov:$("fGov").value,area:$("fArea").value,note:$("fNote").value,updatedAt:Date.now()});
+  try{await migrate();await db("PUT","/directory/"+rec.id,rec)}catch(e){return toast("تعذر الحفظ على السحابة، تأكد من الاتصال والرقم السري","err")}
+  const k=items.findIndex(x=>x.id===rec.id);k>-1?items[k]=rec:items.unshift(rec);
+  localStorage.setItem(LS,JSON.stringify(items));fillGov();render();dirty=false;uiClose();toast("تم الحفظ بنجاح ✓");
+}
+async function delItem(){
+  const id=$("editId").value;if(!id||!await ask("تأكيد الحذف"))return;
+  try{await migrate();await db("DELETE","/directory/"+id)}catch(e){return toast("تعذر الحذف، تأكد من الاتصال والرقم السري","err")}
+  items=items.filter(x=>x.id!==id);localStorage.setItem(LS,JSON.stringify(items));fillGov();render();dirty=false;uiClose();toast("تم الحذف");
+}
+
+/* ---------- مشاركة ونسخ ---------- */
+async function copyTxt(t){
+  try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()}
+  toast("تم نسخ الرقم: "+t);
+}
+async function shareItem(i){
+  const text=`بيانات ${i.role}\n\nالاسم: ${i.name}\n${i.contactName?`المسؤول: ${i.contactName}\n`:""}الهاتف: ${i.phone}\nالمحافظة: ${i.gov}\n${i.area?`المنطقة: ${i.area}\n`:""}${i.note?`ملاحظة: ${i.note}`:""}`;
+  if(navigator.share){try{await navigator.share({title:"بيانات "+i.name,text})}catch(e){if(e.name!=="AbortError")toast("تعذر فتح المشاركة","err")}return}
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+async function shareBackup(){
+  if(!await ask("تأكيد مشاركة القايمة"))return;
+  const g=$("govSelect").value,all=!g||g==="الكل",list=all?items:items.filter(i=>i.gov===g);
+  let t=`📋 *دليل الموزعين والتجار (${all?"كل المحافظات":g})*\n\n`,n=0;
+  for(const i of list){const l=`${++n}. *${i.name}* (${i.role})\n📍 ${i.gov}${i.area?" - "+i.area:""}\n📞 ${i.phone}\n\n`;if((t+l).length>5500){t+=`... وباقي القايمة (${list.length-n+1}) في التطبيق`;break}t+=l}
+  window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+}
+async function exportJSON(){
+  if(!await ask("تأكيد التصدير"))return;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:"application/json"}));
+  a.download="distributors_backup.json";document.body.appendChild(a);a.click();a.remove();
+}
+function importJSON(ev){
+  const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=async()=>{
+    let arr;try{arr=JSON.parse(r.result)}catch(e){return toast("ملف غير صالح","err")}
+    arr=(Array.isArray(arr)?arr:Object.values(arr||{})).map(clean).filter(Boolean);
+    if(!arr.length)return toast("الملف مفيهوش بيانات صالحة","err");
+    if(!await ask(`تأكيد استيراد ${arr.length} سجل`))return;
+    const m=new Map(items.map(i=>[i.id,i]));arr.forEach(i=>m.set(i.id,i));const merged=[...m.values()],o={};merged.forEach(i=>o[i.id]=i);
+    try{await migrate();await db("PATCH","/directory",o)}catch(e){return toast("تعذر الاستيراد على السحابة","err")}
+    items=merged;localStorage.setItem(LS,JSON.stringify(items));fillGov();render();uiClose();toast("تم الاستيراد بنجاح ✓");
+  };
+  r.readAsText(f);ev.target.value="";
+}
+
+function toast(msg,type){
+  const t=$("toast");t.textContent=msg;t.className="toast"+(type==="err"?" err":"");t.style.display="block";
+  clearTimeout(tmr);tmr=setTimeout(()=>{t.style.display="none"},type==="err"?3200:2200);
+}
+
+(async function init(){
+  applyTheme();buildPills();
+  try{items=(JSON.parse(localStorage.getItem(LS)||"[]")||[]).map(clean).filter(Boolean)}catch(e){items=[]}
+  fillGov();render();
+  try{await anonymousAuth();await pull();startStream()}catch(e){setSync("⚠️ أوفلاين");render()}
+})();
+</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
