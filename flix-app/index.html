@@ -46,6 +46,7 @@ select:focus,input:focus{border-color:var(--ac)}
 .note{background:var(--in);border-inline-start:3px solid var(--ac);padding:6px 10px;border-radius:8px;font-size:13px;color:var(--mu);margin-bottom:10px}
 .actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .b{border:0;border-radius:9px;padding:9px 4px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:#fff;min-height:42px;white-space:nowrap}
+.phr{display:flex;align-items:center;gap:6px;margin-bottom:6px}.phr .ph{flex:1;margin:0}.phr .b{min-height:36px;padding:6px 14px;font-size:15px;flex:0 0 auto}.actions.a3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .b-call{background:var(--pb)}.b-wa{background:#25d366;color:#04210f}
 .b-s{background:var(--vi)}.b-g{background:var(--in);color:var(--tx);border:1px solid var(--ibd)}
 .fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:16px;right:16px;max-width:618px;margin:0 auto;background:var(--pb);color:#fff;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.3);cursor:pointer;z-index:15}
@@ -95,6 +96,7 @@ select:focus,input:focus{border-color:var(--ac)}
   <div class="fg"><label class="fl" for="fContact">اسم العميل / المسؤول (اختياري)</label><input id="fContact" /></div>
   <div class="fg"><label class="fl" for="fRole">التصنيف *</label><select id="fRole"></select></div>
   <div class="fg"><label class="fl" for="fPhone">رقم التليفون *</label><input type="tel" id="fPhone" placeholder="010xxxxxxxx" dir="ltr" style="text-align:right" /></div>
+  <div class="fg"><label class="fl" for="fPhone2">رقم تاني (اختياري)</label><input type="tel" id="fPhone2" placeholder="011xxxxxxxx" dir="ltr" style="text-align:right" /></div>
   <div class="fg"><label class="fl" for="fGov">المحافظة *</label><select id="fGov"></select></div>
   <div class="fg"><label class="fl" for="fArea">المنطقة / المدينة (اختياري)</label><input id="fArea" /></div>
   <div class="fg"><label class="fl" for="fNote">ملاحظة سريعة (اختياري)</label><input id="fNote" /></div>
@@ -147,7 +149,7 @@ function clean(x){
   if(!x||typeof x!=="object")return null;
   const o={id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)).replace(/[.#$\[\]\/]/g,"_"),
     name:String(x.name||"").trim(),contactName:String(x.contactName||"").trim(),role:ROLES.includes(x.role)?x.role:"عميل",
-    phone:String(x.phone||"").trim(),gov:String(x.gov||"").trim(),area:String(x.area||"").trim(),note:String(x.note||"").trim(),updatedAt:+x.updatedAt||0};
+    phone:String(x.phone||"").trim(),phone2:String(x.phone2||"").trim(),gov:String(x.gov||"").trim(),area:String(x.area||"").trim(),note:String(x.note||"").trim(),updatedAt:+x.updatedAt||0};
   return (o.name||o.contactName||o.phone)?o:null;
 }
 
@@ -267,11 +269,13 @@ function fillGov(){
 function buildPills(){
   $("pills").innerHTML=["الكل",...ROLES].map(r=>`<button class="pill${r===roleF?" on":""}" aria-pressed="${r===roleF}" data-role="${r}">${r}</button>`).join("");
 }
+function phoneRow(p){const d=digits(p),wa=d.startsWith("0")?"2"+d:d;
+  return `<div class="phr"><div class="ph">${esc(p)}</div><a class="b b-call" href="tel:${d}" aria-label="اتصال">📞</a><a class="b b-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="واتساب">💬</a></div>`}
 function render(){
   const gov=$("govSelect").value,q=norm($("q").value.trim()),qd=digits($("q").value),box=$("list");
   if(!gov&&!q){$("badge").textContent=items.length;box.innerHTML=`<div class="empty">اختار محافظة أو اكتب في البحث لعرض البيانات 👆</div>`;return}
   const match=(i,useGov)=>(!useGov||!gov||gov==="الكل"||i.gov===gov)&&(roleF==="الكل"||i.role===roleF)&&(!q||
-    norm([i.name,i.contactName,i.area,i.gov,i.note].join(" ")).includes(q)||(qd.length>=3&&normPhone(i.phone).includes(qd)));
+    norm([i.name,i.contactName,i.area,i.gov,i.note].join(" ")).includes(q)||(qd.length>=3&&normPhone(i.phone).includes(qd)||normPhone(i.phone2).includes(qd)));
   let list=items.filter(i=>match(i,true)),fb=false;
   if(!list.length&&q&&gov&&gov!=="الكل"){list=items.filter(i=>match(i,false));fb=list.length>0}
   list.sort((a,b)=>(a.name||a.contactName).localeCompare(b.name||b.contactName,"ar"));
@@ -282,15 +286,15 @@ function render(){
     const nm=i.name||i.contactName||"بدون اسم",sec=i.name&&i.contactName?i.contactName:"";
     const d=digits(i.phone),wa=d.startsWith("0")?"2"+d:d;
     return `<div class="card r-${RCLS[i.role]}"><div class="ch"><div><div class="pname">${esc(nm)}</div>${sec?`<div class="cname">👤 ${esc(sec)}</div>`:""}</div><span class="tag">${esc(i.role)}</span></div>
-<div class="loc">📍 ${esc(i.gov)}${i.area?" - "+esc(i.area):""}</div><div class="ph">${esc(i.phone)}</div>${i.note?`<div class="note">${esc(i.note)}</div>`:""}
-	<div class="actions"><a class="b b-call" href="tel:${d}">📞 اتصال</a><a class="b b-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">💬 واتساب</a><button class="b b-s" data-act="share" data-id="${esc(i.id)}">📤 مشاركة</button><button class="b b-g" data-act="copy" data-id="${esc(i.id)}">نسخ</button><button class="b b-g" data-act="edit" data-id="${esc(i.id)}">✏️ تعديل</button></div></div>`}).join("")
+<div class="loc">📍 ${esc(i.gov)}${i.area?" - "+esc(i.area):""}</div>${i.phone2?phoneRow(i.phone)+phoneRow(i.phone2):`<div class="ph">${esc(i.phone)}</div>`}${i.note?`<div class="note">${esc(i.note)}</div>`:""}
+	<div class="actions${i.phone2?" a3":""}">${i.phone2?"":`<a class="b b-call" href="tel:${d}">📞 اتصال</a><a class="b b-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">💬 واتساب</a>`}<button class="b b-s" data-act="share" data-id="${esc(i.id)}">📤 مشاركة</button><button class="b b-g" data-act="copy" data-id="${esc(i.id)}">نسخ</button><button class="b b-g" data-act="edit" data-id="${esc(i.id)}">✏️ تعديل</button></div></div>`}).join("")
     +(list.length>shown?`<button class="more" data-act="more">عرض المزيد (${list.length-shown})</button>`:"");
 }
 $("list").addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act,it=items.find(x=>x.id===b.dataset.id);
   if(a==="more"){shown+=60;render()}else if(!it)return;
-  else if(a==="edit")openForm(it.id);else if(a==="copy")copyTxt(it.phone);else if(a==="share")shareItem(it);
+  else if(a==="edit")openForm(it.id);else if(a==="copy")copyTxt(it.phone2?it.phone+" - "+it.phone2:it.phone);else if(a==="share")shareItem(it);
 });
 $("pills").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;roleF=b.dataset.role;shown=60;buildPills();render()});
 let dt;$("q").addEventListener("input",()=>{clearTimeout(dt);dt=setTimeout(()=>{shown=60;render()},150)});
@@ -308,7 +312,7 @@ function openForm(id){
   dirty=false;const it=id&&items.find(x=>x.id===id);
   $("formTitle").textContent=it?"تعديل البيانات":"إضافة موزع / تاجر جديد";
   $("editId").value=it?it.id:"";$("fName").value=it?it.name:"";$("fContact").value=it?it.contactName:"";
-  $("fRole").value=it?it.role:(roleF!=="الكل"?roleF:"موزع");$("fPhone").value=it?it.phone:"";
+  $("fRole").value=it?it.role:(roleF!=="الكل"?roleF:"موزع");$("fPhone").value=it?it.phone:"";$("fPhone2").value=it?(it.phone2||""):"";
   const g=$("govSelect").value;$("fGov").value=it?it.gov:(GOVS.includes(g)?g:"القاهرة");
   $("fArea").value=it?it.area:"";$("fNote").value=it?it.note:"";
   $("btnDel").style.display=it?"block":"none";openModal("formModal");
@@ -317,13 +321,15 @@ $("formModal").addEventListener("input",()=>{dirty=true});
 
 /* ---------- حفظ وحذف ---------- */
 async function saveItem(){
-  const id=$("editId").value,name=$("fName").value.trim(),contactName=$("fContact").value.trim(),phone=$("fPhone").value.trim();
+  const id=$("editId").value,name=$("fName").value.trim(),contactName=$("fContact").value.trim(),phone=$("fPhone").value.trim(),phone2=$("fPhone2").value.trim();
   if((!name&&!contactName)||!phone)return toast("اكتب الاسم ورقم التليفون","err");
   if(digits(phone).length<7)return toast("رقم التليفون غير صحيح","err");
-  const np=normPhone(phone),dup=items.find(i=>i.id!==id&&normPhone(i.phone)===np);
+  if(phone2&&digits(phone2).length<7)return toast("الرقم التاني غير صحيح","err");
+  if(phone2&&normPhone(phone2)===normPhone(phone))return toast("الرقم التاني مطابق للأول","err");
+  const nums=[normPhone(phone),...(phone2?[normPhone(phone2)]:[])],dup=items.find(i=>i.id!==id&&[i.phone,i.phone2].some(p=>p&&nums.includes(normPhone(p))));
   if(dup)return toast("الرقم مسجل باسم: "+(dup.name||dup.contactName),"err");
   if(!await ask(id?"تأكيد التعديل":"تأكيد الإضافة"))return;
-  const rec=clean({id:id||undefined,name:name||contactName,contactName:name?contactName:"",role:$("fRole").value,phone,gov:$("fGov").value,area:$("fArea").value,note:$("fNote").value,updatedAt:Date.now()});
+  const rec=clean({id:id||undefined,name:name||contactName,contactName:name?contactName:"",role:$("fRole").value,phone,phone2,gov:$("fGov").value,area:$("fArea").value,note:$("fNote").value,updatedAt:Date.now()});
   try{await migrate();await db("PUT","/directory/"+rec.id,rec)}catch(e){return toast("تعذر الحفظ على السحابة، تأكد من الاتصال والرقم السري","err")}
   const k=items.findIndex(x=>x.id===rec.id);k>-1?items[k]=rec:items.unshift(rec);
   localStorage.setItem(LS,JSON.stringify(items));fillGov();render();dirty=false;uiClose();toast("تم الحفظ بنجاح ✓");
@@ -340,7 +346,7 @@ async function copyTxt(t){
   toast("تم نسخ الرقم: "+t);
 }
 async function shareItem(i){
-  const text=`بيانات ${i.role}\n\nالاسم: ${i.name}\n${i.contactName?`المسؤول: ${i.contactName}\n`:""}الهاتف: ${i.phone}\nالمحافظة: ${i.gov}\n${i.area?`المنطقة: ${i.area}\n`:""}${i.note?`ملاحظة: ${i.note}`:""}`;
+  const text=`بيانات ${i.role}\n\nالاسم: ${i.name}\n${i.contactName?`المسؤول: ${i.contactName}\n`:""}الهاتف: ${i.phone}${i.phone2?" - "+i.phone2:""}\nالمحافظة: ${i.gov}\n${i.area?`المنطقة: ${i.area}\n`:""}${i.note?`ملاحظة: ${i.note}`:""}`;
   if(navigator.share){try{await navigator.share({title:"بيانات "+i.name,text})}catch(e){if(e.name!=="AbortError")toast("تعذر فتح المشاركة","err")}return}
   window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 }
@@ -348,7 +354,7 @@ async function shareBackup(){
   if(!await ask("تأكيد مشاركة القايمة"))return;
   const g=$("govSelect").value,all=!g||g==="الكل",list=all?items:items.filter(i=>i.gov===g);
   let t=`📋 *دليل الموزعين والتجار (${all?"كل المحافظات":g})*\n\n`,n=0;
-  for(const i of list){const l=`${++n}. *${i.name}* (${i.role})\n📍 ${i.gov}${i.area?" - "+i.area:""}\n📞 ${i.phone}\n\n`;if((t+l).length>5500){t+=`... وباقي القايمة (${list.length-n+1}) في التطبيق`;break}t+=l}
+  for(const i of list){const l=`${++n}. *${i.name}* (${i.role})\n📍 ${i.gov}${i.area?" - "+i.area:""}\n📞 ${i.phone}${i.phone2?" - "+i.phone2:""}\n\n`;if((t+l).length>5500){t+=`... وباقي القايمة (${list.length-n+1}) في التطبيق`;break}t+=l}
   window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
 }
 async function exportJSON(){
